@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { BookMarked, Bookmark, House, Plus, Search, Users } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { useSession } from "./Session";
+import { Avatar } from "./ui";
 
 const TABS = [
   { href: "/", label: "Feed", icon: House },
@@ -15,7 +16,7 @@ const TABS = [
 ];
 
 export function Shell({ children }: { children: ReactNode }) {
-  const { user, loading } = useSession();
+  const { user, profile, loading } = useSession();
   const path = usePathname();
   const [pending, setPending] = useState(0);
   const isPublic = path === "/" || path === "/login";
@@ -39,7 +40,10 @@ export function Shell({ children }: { children: ReactNode }) {
       <header className="top">
         <Link href="/" className="wordmark">Links<span>Log</span></Link>
         {user ? (
-          <Link href="/golfers" className="icon-btn" aria-label="Find golfers"><Users size={22} /></Link>
+          <div className="top-links">
+            <Link href="/golfers" className="icon-btn" aria-label="Find golfers"><Users size={22} /></Link>
+            {profile && <Link href="/passport" className="me" aria-label="Your profile" title="Your profile"><Avatar person={profile} size={34} /></Link>}
+          </div>
         ) : (
           !loading && path !== "/login" && <Link href="/login" className="btn small quiet">Sign in</Link>
         )}
