@@ -53,7 +53,7 @@ export function CourseSearch({ onPick, idleContent }: { onPick: (c: Course) => v
   }, [text, state, idle]);
 
   return (
-    <div>
+    <div className="course-search">
       <div className="search">
         <input type="search" aria-label="Course name or city" placeholder="Course name or city" value={text} onChange={(e) => setText(e.target.value)} />
         <select aria-label="State" value={state} onChange={(e) => setState(e.target.value)}>
@@ -73,7 +73,7 @@ export function CourseSearch({ onPick, idleContent }: { onPick: (c: Course) => v
           <li key={c.id}>
             <button className="row-main course-row" onClick={() => onPick(c)}>
               <MapPin size={20} />
-              <span><strong>{c.name}</strong><small>{[place(c), c.par && `Par ${c.par}`, c.type].filter(Boolean).join(" · ")}</small></span>
+              <span><strong>{c.name}</strong><small>{[place(c), c.par && `Par ${c.par}`, c.type && c.type[0].toUpperCase() + c.type.slice(1)].filter(Boolean).join(" · ")}</small></span>
               {stats[c.id] && <span className="score"><Star size={14} className="full" />{stats[c.id].avg_rating}</span>}
             </button>
           </li>

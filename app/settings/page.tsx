@@ -55,7 +55,7 @@ function Settings({ profile }: { profile: Profile }) {
         <label className="avatar-pick"><Avatar person={profile} size={72} /><span>{file ? file.name : "Choose a profile photo"}</span><input className="sr" type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} /></label>
         <label>Display name<input name="name" required maxLength={40} pattern=".*\S.*" defaultValue={profile.display_name} /></label>
         <label>Bio<textarea name="bio" rows={2} maxLength={160} defaultValue={profile.bio ?? ""} /></label>
-        <div className="row picked"><span><small>Home course</small><strong>{home?.name ?? "Not set"}</strong></span><button type="button" className="btn small quiet" onClick={() => setPicking(true)}>{home ? "Change" : "Choose"}</button></div>
+        <div className="row picked"><span><small>Home course</small><strong>{home?.name ?? "Not set"}</strong></span><span className="button-row">{home && <button type="button" className="link" onClick={() => setHome(null)}>Remove</button>}<button type="button" className="btn small quiet" onClick={() => setPicking(true)}>{home ? "Change" : "Choose"}</button></span></div>
         <label>Handicap <small>Optional</small><input name="handicap" type="number" step="0.1" min={-10} max={54} defaultValue={profile.handicap ?? ""} /></label>
         <ErrorNote text={error} />
         <button className="btn wide" disabled={busy}>{busy ? "Saving…" : "Save profile"}</button>
